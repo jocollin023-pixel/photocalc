@@ -1,0 +1,18 @@
+! |psi|^2 of the hole state of the relaxed STE (k=2: spin-down, band 376)
+&INPUTPP
+  prefix = 'es'
+  outdir = './tmp'
+  filplot = 'hole.dat'
+  plot_num = 7
+  kpoint = 2
+  kband = 376
+  lsign = .false.
+/
+&PLOT
+  nfile = 1
+  filepp(1) = 'hole.dat'
+  weight(1) = 1.0
+  iflag = 3
+  output_format = 6
+  fileout = 'hole.cube'
+/
