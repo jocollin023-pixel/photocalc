@@ -1,0 +1,18 @@
+! |psi|^2 of the electron state of the relaxed exciton (k-index 1, band 377)
+&INPUTPP
+  prefix = 'es'
+  outdir = './tmp'
+  filplot = 'electron.dat'
+  plot_num = 7
+  kpoint = 1
+  kband = 377
+  lsign = .false.
+/
+&PLOT
+  nfile = 1
+  filepp(1) = 'electron.dat'
+  weight(1) = 1.0
+  iflag = 3
+  output_format = 6
+  fileout = 'electron.cube'
+/

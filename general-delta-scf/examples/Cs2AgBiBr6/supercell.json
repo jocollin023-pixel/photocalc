@@ -1,0 +1,25 @@
+{
+  "supercell_matrix": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2
+    ]
+  ],
+  "nat": 80,
+  "nelec": 752,
+  "vbm_band": 376,
+  "soc": "correction",
+  "formula": "Cs2AgBiBr6",
+  "band_edges": null
+}
