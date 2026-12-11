@@ -1,0 +1,35 @@
+&CONTROL
+  calculation='scf', pseudo_dir='./', outdir='./', verbosity='high',
+  prefix='Li2O2'
+/
+&SYSTEM
+  ibrav= 4, nat= 8, ntyp= 2, celldm(1)=5.973525601137868, celldm(3)=2.4319923203304477 
+  occupations = 'fixed'
+  ecutwfc = 100
+  nbnd = 40
+  nosym = .true.
+  noinv = .true.
+  force_symmorphic=.true.
+/
+&ELECTRONS
+  conv_thr = 1.0d-12
+  mixing_beta = 0.7d0
+/
+&IONS
+/
+&CELL
+/
+ATOMIC_SPECIES
+  Li 6.941 Li.UPF
+  O 15.9994 O.UPF
+ATOMIC_POSITIONS (crystal)
+Li           -0.0000000000       -0.0000000000        0.0000000000
+O             0.3333333300        0.6666666700        0.1494829841
+Li            0.6666666700        0.3333333300        0.2500000000
+O             0.3333333300        0.6666666700        0.3505170159
+Li            0.0000000000        0.0000000000        0.5000000000
+O             0.6666666700        0.3333333300        0.6494829841
+Li            0.3333333300        0.6666666700        0.7500000000
+O             0.6666666700        0.3333333300        0.8505170159
+K_POINTS {automatic}
+  10 10 4 0 0 0

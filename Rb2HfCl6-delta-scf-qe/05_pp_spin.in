@@ -1,0 +1,15 @@
+! spin density n_up - n_down of the relaxed exciton
+&INPUTPP
+  prefix = 'es'
+  outdir = './tmp'
+  filplot = 'spin.dat'
+  plot_num = 6
+/
+&PLOT
+  nfile = 1
+  filepp(1) = 'spin.dat'
+  weight(1) = 1.0
+  iflag = 3
+  output_format = 6
+  fileout = 'spin.cube'
+/

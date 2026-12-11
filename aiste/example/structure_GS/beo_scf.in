@@ -1,0 +1,33 @@
+&CONTROL
+  prefix='BeO' 
+  calculation='scf', pseudo_dir='./', outdir='./', verbosity='high',
+  tprnfor=.true., tstress=.true.
+  forc_conv_thr=1e-5
+
+/
+&SYSTEM
+  ibrav= 4, nat= 2, ntyp= 2  celldm(1)= 5.0527855, celldm(3)= 9,
+  occupations = 'fixed'
+  ecutwfc = 120
+  nbnd = 16
+  force_symmorphic=.true.
+/
+&ELECTRONS
+  conv_thr = 1d-12
+  mixing_beta = 0.7d0
+/
+&IONS
+/
+&CELL
+  press_conv_thr=0.1
+  cell_dynamics = 'bfgs'
+  cell_dofree = 'ibrav+2Dxy'
+/
+ATOMIC_SPECIES
+  Be    9.0121831  Be.UPF 
+  O   15.999   O.UPF 
+ATOMIC_POSITIONS (crystal)
+Be             0.6666660000        0.3333330000        0.000000
+O            0.0000000000        0.0000000000        0.0000000000
+K_POINTS {automatic}
+  10 10 1 0 0 0

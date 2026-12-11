@@ -1,0 +1,73 @@
+{
+  "supercell_matrix": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2
+    ]
+  ],
+  "nat": 80,
+  "nelec": 688,
+  "homo_index": 344,
+  "nbands": 368,
+  "encut": 400.0,
+  "formula": "Cs2AgBiBr6",
+  "potcars": {
+    "Cs": {
+      "label": "Cs_sv",
+      "path": null,
+      "zval": 9.0,
+      "enmax": null,
+      "titel": null
+    },
+    "Ag": {
+      "label": "Ag",
+      "path": null,
+      "zval": 11.0,
+      "enmax": null,
+      "titel": null
+    },
+    "Bi": {
+      "label": "Bi_d",
+      "path": null,
+      "zval": 15.0,
+      "enmax": null,
+      "titel": null
+    },
+    "Br": {
+      "label": "Br",
+      "path": null,
+      "zval": 7.0,
+      "enmax": null,
+      "titel": null
+    }
+  },
+  "band_edges": {
+    "k_vbm": [
+      [
+        0.5,
+        0.0,
+        0.5
+      ]
+    ],
+    "k_cbm": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ]
+    ],
+    "gap": null,
+    "direct_gap": null
+  }
+}

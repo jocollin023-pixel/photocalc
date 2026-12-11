@@ -1,0 +1,72 @@
+{
+  "supercell_matrix": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2
+    ]
+  ],
+  "nat": 80,
+  "nelec": 688,
+  "homo_index": 344,
+  "formula": "Cs2AgBiBr6",
+  "hf_cutoff_radius_A": 6.0,
+  "kinds": {
+    "Cs": {
+      "basis": "DZVP-MOLOPT-SR-GTH-q9",
+      "potential": "GTH-PBE-q9",
+      "aux": "admm-dzp-q9",
+      "zval": 9,
+      "basis_file": null
+    },
+    "Ag": {
+      "basis": "DZVP-MOLOPT-SR-GTH-q11",
+      "potential": "GTH-PBE-q11",
+      "aux": "admm-dzp-q11",
+      "zval": 11,
+      "basis_file": null
+    },
+    "Bi": {
+      "basis": "DZVP-MOLOPT-SR-GTH-q15",
+      "potential": "GTH-PBE-q15",
+      "aux": "admm-dzp-q15",
+      "zval": 15,
+      "basis_file": null
+    },
+    "Br": {
+      "basis": "DZVP-MOLOPT-SR-GTH-q7",
+      "potential": "GTH-PBE-q7",
+      "aux": "admm-dzp-q7",
+      "zval": 7,
+      "basis_file": null
+    }
+  },
+  "band_edges": {
+    "k_vbm": [
+      [
+        0.5,
+        0.0,
+        0.5
+      ]
+    ],
+    "k_cbm": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ]
+    ],
+    "gap": null,
+    "direct_gap": null
+  }
+}

@@ -1,0 +1,38 @@
+&CONTROL
+  title='Compound 2:vacuum(20.0):(Cr)(Cl 3)2:hP(4):P6mm (183):primitive', 
+  calculation='scf', pseudo_dir='./', outdir='./', verbosity='high',
+  prefix='CrCl3'
+  tprnfor=.true., tstress=.true.
+/
+&SYSTEM
+  ibrav= 4, nat= 8, ntyp= 2, celldm(1)=11.480877, celldm(3)=3.734071
+  occupations = 'fixed'
+  ecutwfc = 100, 
+  nspin = 2
+  tot_magnetization=6
+/
+&ELECTRONS
+  conv_thr = 1.0d-12
+  mixing_beta = 0.7d0
+/
+&IONS
+/
+&CELL
+  press_conv_thr=0.1
+  cell_dynamics = 'bfgs'
+  cell_dofree = 'ibrav+2Dxy'
+/
+ATOMIC_SPECIES
+  Cr 51.9961 Cr.UPF
+  Cl 35.4527 Cl.UPF
+ATOMIC_POSITIONS (crystal)
+Cl            0.3596206293        0.0000000000        0.4409464582
+Cl            0.0000000000        0.3596206293        0.4409464582
+Cl            0.6403793707        0.6403793707        0.4409464582
+Cr            0.6666666700        0.3333333300        0.5000000000
+Cr            0.3333333300        0.6666666700        0.5000000000
+Cl            0.6403793707       -0.0000000000        0.5590535418
+Cl            0.3596206293        0.3596206293        0.5590535418
+Cl            0.0000000000        0.6403793707        0.5590535418
+K_POINTS {automatic}
+  6 6 1 0 0 0

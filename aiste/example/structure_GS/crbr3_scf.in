@@ -1,0 +1,43 @@
+&CONTROL
+  calculation='scf', pseudo_dir='./', outdir='./', verbosity='high',
+  tprnfor=.true., tstress=.true., forc_conv_thr=1.0d-6, nstep=100,
+  prefix='CrBr3'
+/
+&SYSTEM
+  ibrav= 4, nat= 8, ntyp= 2, celldm(1)=12.196127541086039, celldm(3)=3.5841325408716447, 
+  occupations = 'fixed'
+  ecutwfc = 100
+  nspin = 2
+  nbnd=56
+  tot_magnetization=6
+/
+&ELECTRONS
+  conv_thr = 1.0d-12
+  mixing_beta = 0.6d0
+  diagonalization='david'
+  diago_david_ndim=4
+  mixing_ndim=8
+/
+&IONS
+/
+&CELL
+  press_conv_thr=0.1
+  cell_dynamics = 'bfgs'
+  cell_dofree = 'ibrav+2Dxy'
+
+/
+ATOMIC_SPECIES
+  Cr 51.9961 Cr.UPF
+  Br 79.904 Br.UPF
+ATOMIC_POSITIONS (crystal)
+Br            0.3587800478       -0.0000000000        0.4376778821
+Br            0.0000000000        0.3587800478        0.4376778821
+Br            0.6412199522        0.6412199522        0.4376778821
+Cr            0.6666666700        0.3333333300        0.5000000000
+Cr            0.3333333300        0.6666666700        0.5000000000
+Br            0.6412199522        0.0000000000        0.5623221179
+Br            0.3587800478        0.3587800478        0.5623221179
+Br           -0.0000000000        0.6412199522        0.5623221179
+
+K_POINTS {automatic}
+  8 8 1 0 0 0

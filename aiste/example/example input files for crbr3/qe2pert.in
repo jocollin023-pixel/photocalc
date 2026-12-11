@@ -1,0 +1,17 @@
+&qe2pert
+  prefix='CrBr3'
+  outdir='./'
+  phdir='../ph/save'
+  nk1=8, nk2=8, nk3=1
+  dft_band_min = 15
+  dft_band_max = 64 
+  num_wann = 28
+  spin_component='up'
+  lwannier=.false.
+  load_ephmat =.false.
+  asr='simple'
+  output_yaml=.true.
+  system_2d =.true.
+  thickness_2d = 12
+/
+

@@ -263,6 +263,12 @@ def plot_spectra(path, E, temps, sc, qm, exp=None):
         mag = 10 ** math.floor(math.log10(raw))
         step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
         nm = np.arange(math.ceil(lo / step) * step, hi + 1e-9, step)
+        keep, last = [], None                # drop labels that crowd at low energy
+        for x in nm:                          # (nm is ascending = energy descending)
+            if last is None or abs(HC / last - HC / x) > 0.06 * (E[-1] - E[0]):
+                keep.append(x)
+                last = x
+        nm = np.array(keep)
         top.set_xticks(HC / nm)
         top.set_xticklabels(["%g" % x for x in nm])
         top.set_xlabel("wavelength (nm)", color=C_TXT2, fontsize=8)

@@ -1,5 +1,7 @@
 # General ΔSCF exciton / self-trapped exciton / photoluminescence workflow (Quantum ESPRESSO)
 
+> **New here?** [GUIDE.md, Section 4.2](../GUIDE.md#42-delta-scf-qe--quantum-espresso-any-material) gives the short version of how to run this project, and Section 5 how to start a new material. The full theory of STEs and PL line shapes, with derivations, is in [THEORY.md](../THEORY.md).
+
 This workflow computes the lowest exciton of **any non-magnetic semiconductor or insulator** with the ΔSCF (constrained-occupation) method in `pw.x`. It also relaxes the exciton, so a self-trapped exciton (STE) can form, and computes the photoluminescence (PL) spectrum with a one-dimensional configuration-coordinate (1D-CC) model.
 
 **What you supply:** a structure file and the pseudopotentials. Everything else has defaults:

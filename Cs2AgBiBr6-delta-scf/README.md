@@ -1,5 +1,7 @@
 # Self-trapped exciton and photoluminescence of Cs₂AgBiBr₆ with ΔSCF in Quantum ESPRESSO
 
+> **New here?** [GUIDE.md, Section 4.1](../GUIDE.md#41-cs2agbibr6-delta-scf--quantum-espresso-cs₂agbibr₆-only) gives the short version of how to run this project. The full theory of STEs and PL line shapes, with derivations, is in [THEORY.md](../THEORY.md).
+
 This folder contains a complete workflow for computing the self-trapped exciton (STE) of the double perovskite Cs₂AgBiBr₆ and its photoluminescence (PL) spectrum. It uses the ΔSCF (constrained-occupation) method in Quantum ESPRESSO (`pw.x`, `pp.x`), plus a one-dimensional configuration-coordinate (1D-CC) model for the line shape.
 
 The workflow produces:
