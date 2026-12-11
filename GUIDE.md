@@ -307,7 +307,9 @@ Use `delta-scf-qe`, `delta-scf-cp2k` or `delta-scf-vasp`:
 | `fig_pl_spectra.png` | PL spectra at each temperature, semiclassical and quantum models, wavelength on the top axis, experiment if given (`--exp file --exp-units nm`) |
 | `fig_fwhm_vs_T.png` | line width versus temperature; compare with your measured FWHM(T) |
 
-The data are also written as CSV: `pl_spectra.csv`, `fwhm_vs_T.csv`, `displacements.csv`.
+The data are also written as CSV: `pl_spectra.csv`, `fwhm_vs_T.csv`, `displacements.csv`, and the configuration-coordinate diagram as `cc_diagram.csv` (columns `Q_amu05A`, `Q_over_dQ`, `E_ground_eV`, `E_excited_eV`, `E_vertical_eV`; energies relative to E_g(R_g)) and `cc_points.csv` (the four ΔSCF energies 01–04 at Q = 0 and Q = ΔQ).
+
+If λ_e ≤ 0, λ_g ≤ 0 or ΔQ ≈ 0 the exciton did **not** self-trap: the summary prints a warning, ħΩ and S are reported as n/a (null in `summary.json`), the PL band is only the Gaussian of `--sigma` at E_em, and the CC figure and `cc_diagram.csv` are not written (`cc_points.csv` still is). A negative λ usually means a relaxation (01 or 02) is not converged.
 
 **Checklist: is it really a self-trapped exciton?**
 

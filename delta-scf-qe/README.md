@@ -296,6 +296,7 @@ Checking `"correction"` against `"full"` on a smaller supercell or with PBE is a
 |---|---|
 | `summary.txt`, `summary.json` | energies, ΔQ, ħΩ, S, PL peak and FWHM at each T, most distorted coordination shells |
 | `pl_spectra.csv`, `fwhm_vs_T.csv`, `displacements.csv` | data |
+| `cc_diagram.csv`, `cc_points.csv` | configuration-coordinate diagram data: the two parabolas (Q, E_ground, E_excited) and the four ΔSCF points, for replotting |
 | `fig_cc_diagram.png`, `fig_pl_spectra.png`, `fig_fwhm_vs_T.png` | figures |
 
 Useful options:

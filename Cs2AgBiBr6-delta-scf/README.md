@@ -443,6 +443,8 @@ The 80-atom cell has a volume of about 2850 Å³ and 384 bands per spin. PBE rel
 | `pl_spectra.csv` | E (eV), λ (nm), semiclassical and quantum spectra for each T |
 | `fwhm_vs_T.csv` | FWHM(T) for both models |
 | `displacements.csv` | per-atom ΔR |
+| `cc_diagram.csv` | 1D-CC parabolas of the CC figure (Q in amu^½·Å, E_ground, E_excited, E_vertical in eV, relative to E_g(R_g)); not written if the exciton is not self-trapped |
+| `cc_points.csv` | the four ΔSCF points (01–04) on the same axes |
 | `fig_cc_diagram.png` | configuration-coordinate diagram |
 | `fig_pl_spectra.png` | PL spectra vs T (eV bottom axis, nm top axis), optional experimental overlay |
 | `fig_fwhm_vs_T.png` | line width vs temperature |

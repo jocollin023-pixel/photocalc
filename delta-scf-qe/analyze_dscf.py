@@ -15,6 +15,8 @@ Results (in --outdir, default ./results):
   pl_spectra.csv                  PL(E) for every temperature, both line-shape models
   fwhm_vs_T.csv                   FWHM(T), both models
   displacements.csv               per-atom |Delta R| between R_g and R_e
+  cc_diagram.csv                  1D-CC parabolas of fig_cc_diagram.png (Q, E_g, E_e)
+  cc_points.csv                   the four Delta-SCF energies on the same axes
   fig_cc_diagram.png              1D configuration-coordinate diagram
   fig_pl_spectra.png              PL spectra vs temperature
   fig_fwhm_vs_T.png               PL line width vs temperature
@@ -230,14 +232,51 @@ def ramp(n):
     return [BLUE_RAMP[int(round(i * (len(BLUE_RAMP) - 1) / (n - 1)))] for i in range(n)]
 
 
-def plot_cc(path, r):
-    import matplotlib.pyplot as plt
+def cc_curves(r, n=400):
+    """Harmonic 1D-CC surfaces (fig_cc_diagram.png, cc_diagram.csv), eV relative to E_g(R_g)."""
     dQ, Ezpl = r["dQ_amu05A"], r["E_zpl_eV"]
     Wg = (r["hw_g_eV"] / HBAR_UNIT) ** 2   # Omega^2 in eV/(amu A^2)
     We = (r["hw_e_eV"] / HBAR_UNIT) ** 2
-    Q = np.linspace(-0.6 * dQ, 1.6 * dQ, 400)
-    Eg = 0.5 * Wg * Q ** 2
-    Ee = Ezpl + 0.5 * We * (Q - dQ) ** 2
+    Q = np.linspace(-0.6 * dQ, 1.6 * dQ, n)
+    return Q, 0.5 * Wg * Q ** 2, Ezpl + 0.5 * We * (Q - dQ) ** 2
+
+
+def write_cc_data(outdir, r, n=400):
+    """
+    cc_diagram.csv : Q, the two parabolas of fig_cc_diagram.png and their difference
+                     (vertical transition energy at each Q)
+    cc_points.csv  : the four Delta-SCF energies on the same axes (they lie on the curves)
+    Without self-trapping (hbar*Omega undefined) only cc_points.csv is written.
+    Energies are relative to E_g(R_g); the excited state includes the rigid (SOC) shift.
+    """
+    dQ = r["dQ_amu05A"]
+    curves = os.path.join(outdir, "cc_diagram.csv")
+    if r["hw_g_eV"] is None:            # not self-trapped: parabolas undefined, points only
+        if os.path.exists(curves):
+            os.remove(curves)
+    else:
+        Q, Eg, Ee = cc_curves(r, n)
+        np.savetxt(curves, np.column_stack([Q, Q / dQ, Eg, Ee, Ee - Eg]),
+                   delimiter=",", comments="", fmt="%.6e",
+                   header="Q_amu05A,Q_over_dQ,E_ground_eV,E_excited_eV,E_vertical_eV")
+    e0, sh = r["E_g_Rg_eV"], r["shift_eV"]
+    rows = [("E_g(R_g)", "01", 0.0, 0.0, r["E_g_Rg_eV"], "ground state at R_g"),
+            ("E_e(R_g)", "03", 0.0, r["E_e_Rg_eV"] - e0 + sh, r["E_e_Rg_eV"],
+             "exciton at R_g: top of the absorption arrow (E_abs)"),
+            ("E_e(R_e)", "02", dQ, r["E_e_Re_eV"] - e0 + sh, r["E_e_Re_eV"],
+             "relaxed exciton = STE (E_ZPL)"),
+            ("E_g(R_e)", "04", dQ, r["E_g_Re_eV"] - e0, r["E_g_Re_eV"],
+             "ground state at R_e: bottom of the emission arrow (lambda_g)")]
+    with open(os.path.join(outdir, "cc_points.csv"), "w") as fh:
+        fh.write("point,step,Q_amu05A,E_rel_eV,E_total_eV_unshifted,description\n")
+        for row in rows:
+            fh.write("%s,%s,%.6f,%.6f,%.8f,%s\n" % row)
+
+
+def plot_cc(path, r):
+    import matplotlib.pyplot as plt
+    dQ, Ezpl = r["dQ_amu05A"], r["E_zpl_eV"]
+    Q, Eg, Ee = cc_curves(r)
     fig, ax = plt.subplots(figsize=(5.2, 4.2), dpi=150)
     style_axes(ax)
     ax.plot(Q, Eg, color=C_GS, lw=2, label="ground state")
@@ -431,14 +470,24 @@ def main():
         print("  noncollinear (spin-orbit) calculation detected")
 
     warn = []
-    if lam_e <= 1e-3 or lam_g <= 1e-3 or dQ < 1e-3:
+    if lam_g < -1e-3:
+        warn.append("lambda_g < 0: E_g(R_e) lies below E_g(R_g), so the ground-state relaxation "
+                    "(01) is not converged or ended in another minimum -- relax 01 further.")
+    if lam_e < -1e-3:
+        warn.append("lambda_e < 0: E_e(R_g) lies below E_e(R_e), so 02 and 03 describe different "
+                    "electronic states -- compare their occupations / magnetisation.")
+    trapped = lam_e > 1e-3 and lam_g > 1e-3 and dQ > 1e-3
+    if trapped:
+        hw_g = HBAR_UNIT * math.sqrt(2 * lam_g) / dQ
+        hw_e = HBAR_UNIT * math.sqrt(2 * lam_e) / dQ
+        S_g = lam_g / hw_g
+        S_e = lam_e / hw_e
+    else:
         warn.append("Relaxation energies or Delta Q are ~0: the exciton did NOT self-trap "
-                    "(delocalised). Use a hybrid functional / larger exx_fraction, a different "
-                    "seed, or check that 02 started from the seeded geometry.")
-    hw_g = HBAR_UNIT * math.sqrt(2 * max(lam_g, 1e-12)) / max(dQ, 1e-12)
-    hw_e = HBAR_UNIT * math.sqrt(2 * max(lam_e, 1e-12)) / max(dQ, 1e-12)
-    S_g = lam_g / hw_g
-    S_e = lam_e / hw_e
+                    "(delocalised). hbar*Omega and S are undefined, and the PL band is only the "
+                    "inhomogeneous Gaussian (--sigma) at E_em. Use a hybrid functional / larger "
+                    "exx_fraction, a different seed, or check that 02 started from the seeded geometry.")
+        hw_g = hw_e = S_g = S_e = None
     if abs(E_zpl - (E_em + lam_g)) > 1e-6:   # identity check
         warn.append("internal inconsistency in the four-point energies")
 
@@ -456,8 +505,10 @@ def main():
     }
 
     # ---- spectra -----------------------------------------------------------
+    # without self-trapping there is no vibronic broadening: S = 0 band at E_em
+    lsE, lsg, lse, lsS = (E_zpl, hw_g, hw_e, S_g) if trapped else (E_em, 0.01, 0.01, 0.0)
     sig = max(a.sigma, 1e-3)
-    _, s300 = semiclassical_params(E_zpl, hw_g, hw_e, S_g, max(a.temps))
+    _, s300 = semiclassical_params(lsE, lsg, lse, lsS, max(a.temps))
     width = math.sqrt(s300 ** 2 + sig ** 2)
     emin = a.emin if a.emin is not None else max(0.4 * E_em, E_em - 5 * width)
     emax = a.emax if a.emax is not None else E_em + 5 * width
@@ -466,20 +517,20 @@ def main():
 
     sc_list, q_list = [], []
     for T in a.temps:
-        sc_list.append(finalize(E, semiclassical_lineshape(E, E_zpl, hw_g, hw_e, S_g, T, sig),
+        sc_list.append(finalize(E, semiclassical_lineshape(E, lsE, lsg, lse, lsS, T, sig),
                                 cubic))
-        q_list.append(finalize(E, quantum_lineshape(E, E_zpl, hw_g, S_g, T, sig), cubic))
+        q_list.append(finalize(E, quantum_lineshape(E, lsE, lsg, lsS, T, sig), cubic))
     if not HAVE_SCIPY:
         print("  [note] scipy not found: quantum line shape only at T -> 0")
 
     Tgrid = np.arange(0, max(400, max(a.temps)) + 1, 10.0)
     f_sc, f_q = [], []
     for T in Tgrid:
-        _, s = semiclassical_params(E_zpl, hw_g, hw_e, S_g, T)
+        _, s = semiclassical_params(lsE, lsg, lse, lsS, T)
         f_sc.append(FWHM_FAC * math.sqrt(s ** 2 + sig ** 2))
-        f_q.append(numeric_fwhm(E, quantum_lineshape(E, E_zpl, hw_g, S_g, T, sig)))
+        f_q.append(numeric_fwhm(E, quantum_lineshape(E, lsE, lsg, lsS, T, sig)))
     r["fwhm_eV"] = {("%g K" % T): FWHM_FAC * math.sqrt(
-        semiclassical_params(E_zpl, hw_g, hw_e, S_g, T)[1] ** 2 + sig ** 2) for T in a.temps}
+        semiclassical_params(lsE, lsg, lse, lsS, T)[1] ** 2 + sig ** 2) for T in a.temps}
     r["pl_peak_eV"] = {("%g K" % T): float(E[np.argmax(y)]) for T, y in zip(a.temps, sc_list)}
 
     exp = load_exp(a.exp, a.exp_units) if a.exp else None
@@ -501,6 +552,7 @@ def main():
                                                        np.linalg.norm(d)))
     with open(os.path.join(a.outdir, "summary.json"), "w") as fh:
         json.dump(r, fh, indent=2)
+    write_cc_data(a.outdir, r)
 
     order = np.argsort(-np.linalg.norm(D["dR"], axis=1))[:8]
     L = []
@@ -527,10 +579,14 @@ def main():
     L.append("1D configuration coordinate")
     L.append("  Delta Q  = %.3f amu^1/2 A     Delta R = %.3f A" % (dQ, D["dR_total"]))
     L.append("  atoms participating in the distortion (PR) ~ %.1f" % D["participation"])
-    L.append("  hbar*Omega_g = %.2f meV   hbar*Omega_e = %.2f meV" % (1e3 * hw_g, 1e3 * hw_e))
-    L.append("  Huang-Rhys S_em = %.2f    S_abs = %.2f" % (S_g, S_e))
+    if trapped:
+        L.append("  hbar*Omega_g = %.2f meV   hbar*Omega_e = %.2f meV" % (1e3 * hw_g, 1e3 * hw_e))
+        L.append("  Huang-Rhys S_em = %.2f    S_abs = %.2f" % (S_g, S_e))
+    else:
+        L.append("  hbar*Omega, Huang-Rhys S: n/a (exciton not self-trapped)")
     L.append("")
-    L.append("PL band (semiclassical; inhomogeneous sigma = %.0f meV)" % (1e3 * sig))
+    L.append("PL band (semiclassical; inhomogeneous sigma = %.0f meV)%s" % (
+        1e3 * sig, "" if trapped else " -- NO vibronic broadening (not self-trapped)"))
     for T in a.temps:
         L.append("  T = %5g K   peak %.3f eV   FWHM %.0f meV"
                  % (T, r["pl_peak_eV"]["%g K" % T], 1e3 * r["fwhm_eV"]["%g K" % T]))
@@ -557,7 +613,13 @@ def main():
     try:
         import matplotlib
         matplotlib.use("Agg")
-        plot_cc(os.path.join(a.outdir, "fig_cc_diagram.png"), r)
+        if trapped:
+            plot_cc(os.path.join(a.outdir, "fig_cc_diagram.png"), r)
+        else:
+            stale = os.path.join(a.outdir, "fig_cc_diagram.png")
+            if os.path.exists(stale):
+                os.remove(stale)
+            print("[note] no CC diagram: the exciton did not self-trap")
         plot_spectra(os.path.join(a.outdir, "fig_pl_spectra.png"), E, a.temps, sc_list,
                      q_list, exp, name)
         plot_fwhm(os.path.join(a.outdir, "fig_fwhm_vs_T.png"), Tgrid, f_sc, f_q)

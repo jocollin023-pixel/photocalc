@@ -242,6 +242,7 @@ Choose the centre from chemistry (the atom that will host the hole), **try sever
 
 - `summary.txt` / `.json`: E_abs, E_em, E_ZPL, Stokes shift, λ_e (self-trapping energy), λ_g, ΔQ, ħΩ_g/ħΩ_e, Huang–Rhys S, PL peak and FWHM at each T, and the most distorted coordination shells;
 - `pl_spectra.csv`, `fwhm_vs_T.csv`, `displacements.csv`;
+- `cc_diagram.csv` (the two CC parabolas: Q, E_ground, E_excited) and `cc_points.csv` (the four ΔSCF points), for replotting the CC diagram;
 - `fig_cc_diagram.png`, `fig_pl_spectra.png`, `fig_fwhm_vs_T.png`.
 
 Options: `--temps`, `--sigma`, `--shift`, `--exp file --exp-units nm`, `--mass H=2.014`, `--shell-tol`, `--name`, `--no-cubic`.

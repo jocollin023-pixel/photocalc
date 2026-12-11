@@ -116,7 +116,7 @@ The singlet-like (`SPIN=mixed`) series in another `RUN_DIR` gives the singlet es
 
 ## 6. Reading the results
 
-`run/results/summary.txt` gives E_abs, E_em, E_ZPL, the Stokes shift, the self-trapping energy λ_e, λ_g, ΔQ, ħΩ, the Huang–Rhys factor S, and the PL peak and FWHM at each temperature. Figures: `fig_cc_diagram.png`, `fig_pl_spectra.png`, `fig_fwhm_vs_T.png`. To overlay a measured spectrum:
+`run/results/summary.txt` gives E_abs, E_em, E_ZPL, the Stokes shift, the self-trapping energy λ_e, λ_g, ΔQ, ħΩ, the Huang–Rhys factor S, and the PL peak and FWHM at each temperature. Figures: `fig_cc_diagram.png`, `fig_pl_spectra.png`, `fig_fwhm_vs_T.png`; the CC diagram data are in `cc_diagram.csv` and `cc_points.csv`. To overlay a measured spectrum:
 
 ```bash
 cd run && python ../../delta-scf-qe/analyze_dscf.py --soc-sr 00_prim_scf.out --soc-fr 00_prim_scf_soc.out \
